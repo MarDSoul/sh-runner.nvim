@@ -1,6 +1,6 @@
 # sh-runner.nvim
 
-A lightweight Neovim plugin for running code blocks from `.norg` files. Based on [nvim-neorg/neorg](https://github.com/nvim-neorg/neorg).
+A lightweight Neovim plugin for running code blocks from `.norg`, `.md` files. Based on [nvim-neorg/neorg](https://github.com/nvim-neorg/neorg).
 
 ## The key concept
 
@@ -8,7 +8,9 @@ The plugin takes a code block under the cursor, creates a temporary file and cal
 
 ## Prerequisites
 
-You need to have installed [nvim-norg/tree-sitter-norg](https://github.com/nvim-neorg/tree-sitter-norg)
+You need to have installed:
+- [nvim-neorg/tree-sitter-norg](https://github.com/nvim-neorg/tree-sitter-norg)
+- [tree-sitter-grammars/tree-sitter-markdown](https://github.com/tree-sitter-grammars/tree-sitter-markdown)
 
 ## Installation
 
@@ -30,6 +32,7 @@ By [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 Notes:
 - The script's name is `run_<attr>.sh` by default
+- In the code block description you may use *space* for arguments, in the script's name - `_`
 - The action key is `<leader>rs` by default
 - Be sure that the scripts are in your `$PATH`
 - Don't forget switching to `terminal` mode if you need interacting with running program
@@ -77,4 +80,21 @@ In the `run_pascal.sh` file:
 ```bash
 #!/bin/bash
 fpc "$1" && "$1"
+```
+
+In the `.md` file:
+````text
+```pascal al
+program HelloWorld;
+begin
+    writeln('Hello, world!')
+end.
+```
+````
+
+In the `run_pascal_al.sh`:
+```bash
+#!/bin/bash
+
+fpc -al "$1" && "$1"
 ```

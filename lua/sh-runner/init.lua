@@ -47,6 +47,13 @@ local function get_node_data(parent_node, parser)
   return runner, content
 end
 
+local function get_runner_name(runner)
+  local runner_name
+  local parts = vim.split(vim.trim(runner), '%s+')
+  runner_name = config.prefix .. table.concat(parts, '_') .. '.sh'
+  return runner_name
+end
+
 M.run_sh = function()
   local current_node = vim.treesitter.get_node()
   local parser = parsers[vim.bo.filetype]
@@ -64,9 +71,8 @@ M.run_sh = function()
 
   local tmp_file = vim.fn.tempname()
   vim.fn.writefile(vim.split(content, '\n'), tmp_file)
-  local script = config.prefix .. runner .. '.sh'
-  vim.fn.jobstart(script .. ' ' .. tmp_file, { term = true, detach = true })
-  
+  local script = get_runner_name(runner)
+  vim.fn.termopen(script .. ' ' .. tmp_file, { detach = true })
 end
 
 M.setup = function(opts)
@@ -76,7 +82,7 @@ M.setup = function(opts)
     pattern = config.filetypes,
     callback = function()
       vim.keymap.set(
-        'n', 
+        'n',
         config.keymap,
         function() M.run_sh() end,
         { buffer = true, desc = "Run code block" }
