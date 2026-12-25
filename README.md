@@ -4,11 +4,13 @@ A lightweight Neovim plugin for running code blocks from `.norg` files. Based on
 
 ## The key concept
 
-The plugin take a code block under the cursor, create a temporary file and call `.sh` script (you have to create by your own) with delivering the file by `stdin`.
+The plugin takes a code block under the cursor, creates a temporary file and calls `.sh` script (you have to create by your own) and passes the file as an argument.
+
+## Prerequisites
+
+You need to have installed [nvim-norg/tree-sitter-norg](https://github.com/nvim-neorg/tree-sitter-norg)
 
 ## Installation
-
-**Strict necessary:** You need to have installed [nvim-norg/tree-sitter-norg](https://github.com/nvim-neorg/tree-sitter-norg)
 
 By [lazy.nvim](https://github.com/folke/lazy.nvim):
 ```lua
@@ -16,7 +18,7 @@ By [lazy.nvim](https://github.com/folke/lazy.nvim):
   'MarDSoul/sh-runner.nvim', 
   config = function()
     require('sh-runner').setup(
-      -- filetypes = { 'norg' },
+      -- filetypes = { 'norg', 'markdown' },
       -- keymap = '<leader>rs',
       -- prefix = 'run_',
     )
